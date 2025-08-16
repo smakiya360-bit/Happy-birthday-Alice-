@@ -1,0 +1,154 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Page 1</title>
+  <style>
+    body { text-align:center; font-family:sans-serif; background:#ffe4e1; }
+    .tap-btn {
+      margin-top:200px;
+      padding:24px 48px;
+      font-size:2rem;
+      border-radius:50px;
+      background:#ff69b4;
+      color:white;
+      border:none;
+      cursor:pointer;
+      box-shadow:3px 6px 12px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>Hey, Tap Here!</h1>
+  <button class="tap-btn" onclick="location.href='love.html'">Tap Me 😘</button>
+</body>
+</html>
+
+<!-- love.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Page 2</title>
+  <style>
+    body { text-align:center; font-family:sans-serif; background:#ffe4e1; }
+    .question { margin-top:160px; font-size:2.5rem; color:#ff69b4; }
+    .btns { margin-top:40px; }
+    .yes, .no {
+      font-size:2rem;
+      padding:18px 36px;
+      border-radius:30px;
+      background:#ff69b4;
+      color:white;
+      border:none;
+      cursor:pointer;
+      margin:0 24px;
+      position:relative;
+      transition:top 0.2s,left 0.2s;
+    }
+    .no { background:#e0e0e0; color:#ff69b4; }
+  </style>
+</head>
+<body>
+  <div class="question">Do you love me? 👀</div>
+  <div class="btns">
+    <button class="yes" onclick="location.href='birthday.html'">Yes 😍</button>
+    <button class="no" id="no">No 🙈</button>
+  </div>
+  <script>
+    const noBtn = document.getElementById('no');
+    noBtn.addEventListener('mouseenter', () => {
+      noBtn.style.position = 'absolute';
+      noBtn.style.top = (Math.random() * 300 + 60) + "px";
+      noBtn.style.left = (Math.random() * 500 + 80) + "px";
+    });
+    noBtn.addEventListener('click', () => {
+      alert("Hmm... Try again! 😂");
+    });
+  </script>
+</body>
+</html>
+
+<!-- birthday.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday!</title>
+  <style>
+    body { text-align:center; font-family:sans-serif; background:#f7fbff; overflow:hidden; }
+    .slideshow { margin:90px auto 32px auto; width:320px; height:420px; box-shadow:0 10px 28px rgba(0,0,0,0.3); border-radius:24px; background:#fff; position:relative; }
+    .slideshow img { width:100%; height:100%; object-fit:cover; border-radius:24px; }
+    .cat-bg { position:fixed; width:120px; opacity:0.7; z-index:0; pointer-events:none; }
+    .cat-center { width:120px; position:absolute; left:calc(50% - 60px); bottom:18px; }
+    .balloon { position: absolute; width:60px; animation: float 6s linear infinite; z-index:2;}
+    @keyframes float {
+      0% { bottom:-80px; }
+      100% { bottom:110vh; }
+    }
+    .confetti { position: fixed; width:12px; height:12px; border-radius:50%; z-index:15; pointer-events:none;}
+    h1 { font-size:3rem;color:#ff69b4; margin-top:28px;}
+    .audio-ctrl { margin-top:20px; }
+  </style>
+</head>
+<body>
+  <!-- Cat background images for cuteness -->
+  <img src="https://pngimg.com/uploads/cat/cat_PNG50559.png" class="cat-bg" style="top:35px;left:15px;">
+  <img src="https://pngimg.com/uploads/cat/cat_PNG50458.png" class="cat-bg" style="bottom:30px;right:35px;">
+  <img src="https://pngimg.com/uploads/cat/cat_PNG50465.png" class="cat-bg" style="top:60px;right:50px;">
+  <img src="https://pngimg.com/uploads/cat/cat_PNG50473.png" class="cat-bg" style="bottom:60px;left:60px;">
+
+  <h1>Happy Birthday, Love! 🎉🎂</h1>
+  <div class="slideshow" id="slideshow">
+    <img src="1000017178.jpeg" style="display:block;">
+    <img src="1000017128.jpg" style="display:none;">
+    <img src="1000017132.jpg" style="display:none;">
+    <img src="1000017131.jpg" style="display:none;">
+    <img src="1000017133.jpg" style="display:none;">
+    <!-- Center cat for more cuteness -->
+    <img src="https://pngimg.com/uploads/cat/cat_PNG50559.png" class="cat-center" style="display:block;">
+  </div>
+  <audio id="music" src="happy-birthday.mp3" autoplay loop></audio>
+  <div class="audio-ctrl">
+    <button onclick="document.getElementById('music').pause()">⏸ Pause</button>
+    <button onclick="document.getElementById('music').play()">▶️ Play</button>
+  </div>
+  <script>
+    // Slideshow logic
+    const pics=document.querySelectorAll("#slideshow img:not(.cat-center)");
+    let i=0; setInterval(()=>{
+      pics.forEach((img, idx)=>img.style.display=(idx===i)?"block":"none");
+      document.querySelector('.cat-center').style.display="block";
+      i=(i+1)%pics.length;
+    },2900);
+
+    // Balloons
+    for(let b=0;b<22;b++){
+      let balloon=document.createElement("img");
+      balloon.src="https://cdn.pixabay.com/photo/2013/07/12/18/39/balloon-153420_1280.png";
+      balloon.className="balloon";
+      balloon.style.left=20+Math.random()*window.innerWidth*.9+"px";
+      balloon.style.animationDelay=Math.random()*5+"s";
+      document.body.appendChild(balloon);
+    }
+
+    // Confetti
+    for(let i=0;i<110;i++){
+      let c=document.createElement("div");
+      c.className="confetti";
+      c.style.background="hsl("+Math.random()*360+",82%,62%)";
+      c.style.top=(Math.random()*100)+"vh";
+      c.style.left=(Math.random()*window.innerWidth)+"px";
+      c.style.opacity=Math.random();
+      document.body.appendChild(c);
+      let drop = ()=>{
+        c.style.top=(Math.random()*90)+"vh";
+        c.style.left=(Math.random()*window.innerWidth)+"px";
+        c.style.opacity=Math.random();
+      }
+      setInterval(drop,Math.random()*3500+1100);
+    }
+  </script>
+</body>
+</html>
